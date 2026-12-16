@@ -1,0 +1,759 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		collation: Latin1_General_100_BIN2_UTF8
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table 'Dim Failure Type'
+			lineageTag: ff92677a-03f8-42a1-8554-29419aa7a051
+			sourceLineageTag: [dbo].[gold_dim_failure_type]
+
+			column FailureTypeKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 3c7df710-75c7-4ce5-9100-c40a1040cbca
+				sourceLineageTag: FailureTypeKey
+				summarizeBy: none
+				sourceColumn: FailureTypeKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureTypeCode
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 2e76e6df-5e52-4ab0-bca7-e68f0786aa2e
+				sourceLineageTag: FailureTypeCode
+				summarizeBy: none
+				sourceColumn: FailureTypeCode
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureTypeDescription
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 62a7869c-78ab-4455-b45d-38e42a430068
+				sourceLineageTag: FailureTypeDescription
+				summarizeBy: none
+				sourceColumn: FailureTypeDescription
+
+				annotation SummarizationSetBy = Automatic
+
+			partition 'Dim Failure Type' = entity
+				mode: directLake
+				source
+					entityName: gold_dim_failure_type
+					schemaName: dbo
+					expressionSource: DatabaseQuery
+
+			changedProperty = Name
+
+			annotation PBI_ResultType = Table
+
+		table 'Fact Failure Types'
+			lineageTag: 18d9daac-cdfd-4ec4-bde4-f72f33e58df2
+			sourceLineageTag: [dbo].[gold_fact_failure_types]
+
+			column UDI
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: f2e44bb6-4277-4ee8-8f6a-b7a038099b47
+				sourceLineageTag: UDI
+				summarizeBy: none
+				sourceColumn: UDI
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureTypeKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: bb3337d6-1f44-4538-8c99-9b2b81ab2697
+				sourceLineageTag: FailureTypeKey
+				summarizeBy: none
+				sourceColumn: FailureTypeKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureOccurrence
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 03272d00-83ce-402c-b116-3d44a66083a5
+				sourceLineageTag: FailureOccurrence
+				summarizeBy: sum
+				sourceColumn: FailureOccurrence
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition 'Fact Failure Types' = entity
+				mode: directLake
+				source
+					entityName: gold_fact_failure_types
+					schemaName: dbo
+					expressionSource: DatabaseQuery
+
+			changedProperty = Name
+
+			annotation PBI_ResultType = Table
+
+		table 'Dim Product Type'
+			lineageTag: d6e922df-7330-4e4d-9dfe-96a51eb8dfb9
+			sourceLineageTag: [dbo].[gold_dim_product_type]
+
+			column ProductTypeKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 95438492-3196-4998-a9c4-aad93126ecf8
+				sourceLineageTag: ProductTypeKey
+				summarizeBy: none
+				sourceColumn: ProductTypeKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column ProductType
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: bad6014b-6290-4593-bb2d-e64159ae4f6c
+				sourceLineageTag: ProductType
+				summarizeBy: none
+				sourceColumn: ProductType
+
+				annotation SummarizationSetBy = Automatic
+
+			column ProductTypeDescription
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 96776ab6-98fa-49e4-9159-573d0791f021
+				sourceLineageTag: ProductTypeDescription
+				summarizeBy: none
+				sourceColumn: ProductTypeDescription
+
+				annotation SummarizationSetBy = Automatic
+
+			partition 'Dim Product Type' = entity
+				mode: directLake
+				source
+					entityName: gold_dim_product_type
+					schemaName: dbo
+					expressionSource: DatabaseQuery
+
+			changedProperty = Name
+
+			annotation PBI_ResultType = Table
+
+		table 'Dim Data Quality'
+			lineageTag: a1ff7d27-3baf-47c3-a5c8-19872cbd611c
+			sourceLineageTag: [dbo].[gold_dim_data_quality]
+
+			column DataQualityKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: d2ecca4c-0459-41ab-be61-4259ab81d60e
+				sourceLineageTag: DataQualityKey
+				summarizeBy: none
+				sourceColumn: DataQualityKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column DataQualityStatus
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 9a588ac0-5bea-4848-a582-5d727d335882
+				sourceLineageTag: DataQualityStatus
+				summarizeBy: none
+				sourceColumn: DataQualityStatus
+
+				annotation SummarizationSetBy = Automatic
+
+			column DataQualityDescription
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: d94397a9-a2d8-41eb-88c6-ec443093c5ee
+				sourceLineageTag: DataQualityDescription
+				summarizeBy: none
+				sourceColumn: DataQualityDescription
+
+				annotation SummarizationSetBy = Automatic
+
+			partition 'Dim Data Quality' = entity
+				mode: directLake
+				source
+					entityName: gold_dim_data_quality
+					schemaName: dbo
+					expressionSource: DatabaseQuery
+
+			changedProperty = Name
+
+			annotation PBI_ResultType = Table
+
+		table 'Fact Observations'
+			lineageTag: 9c524c84-08dc-4003-8904-c89443dce6d3
+			sourceLineageTag: [dbo].[gold_fact_observations]
+
+			column UDI
+				dataType: int64
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 4946ed48-ed4d-4ca7-91f5-63d07b059b9c
+				sourceLineageTag: UDI
+				summarizeBy: none
+				sourceColumn: UDI
+
+				annotation SummarizationSetBy = Automatic
+
+			column ProductID
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 44bfa506-12c7-41b7-999d-130af6ca4acc
+				sourceLineageTag: ProductID
+				summarizeBy: none
+				sourceColumn: ProductID
+
+				annotation SummarizationSetBy = Automatic
+
+			column ProductTypeKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: da8aeb18-02f2-4ce8-b90e-c961dc915e35
+				sourceLineageTag: ProductTypeKey
+				summarizeBy: none
+				sourceColumn: ProductTypeKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column DataQualityKey
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: f2acc2df-78c3-4c93-9987-ab47ccd89e60
+				sourceLineageTag: DataQualityKey
+				summarizeBy: none
+				sourceColumn: DataQualityKey
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column AirTemperature_K
+				dataType: double
+				sourceProviderType: float
+				lineageTag: c2f752c3-caf6-479a-b9b4-4126fb1a34bd
+				sourceLineageTag: AirTemperature_K
+				summarizeBy: none
+				sourceColumn: AirTemperature_K
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column ProcessTemperature_K
+				dataType: double
+				sourceProviderType: float
+				lineageTag: 529ce3a4-f596-48b2-b545-ea51bcbf0b76
+				sourceLineageTag: ProcessTemperature_K
+				summarizeBy: none
+				sourceColumn: ProcessTemperature_K
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column TemperatureDifference_K
+				dataType: double
+				sourceProviderType: float
+				lineageTag: f25cb114-9632-4bc2-88d8-3b23cadcfa36
+				sourceLineageTag: TemperatureDifference_K
+				summarizeBy: none
+				sourceColumn: TemperatureDifference_K
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column RotationalSpeed_RPM
+				dataType: int64
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: fb40b640-8f92-4432-85b4-37aeb75b404e
+				sourceLineageTag: RotationalSpeed_RPM
+				summarizeBy: none
+				sourceColumn: RotationalSpeed_RPM
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+			column Torque_Nm
+				dataType: double
+				sourceProviderType: float
+				lineageTag: dd228d6a-9d74-475e-b2e4-317549e39907
+				sourceLineageTag: Torque_Nm
+				summarizeBy: none
+				sourceColumn: Torque_Nm
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column ToolWear_Min
+				dataType: int64
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 4af74bb5-54ce-4a2a-8088-1d044d53d8c1
+				sourceLineageTag: ToolWear_Min
+				summarizeBy: none
+				sourceColumn: ToolWear_Min
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+			column MachineFailure
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: c31d2c30-1863-457a-84a4-ddc5dc4b7750
+				sourceLineageTag: MachineFailure
+				summarizeBy: sum
+				sourceColumn: MachineFailure
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureTypeCount
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: d798586f-b6b5-4704-919c-db86961d3023
+				sourceLineageTag: FailureTypeCount
+				summarizeBy: sum
+				sourceColumn: FailureTypeCount
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column FailureStatus
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: 8834b144-e83b-40be-9aea-fdd9ec862a40
+				sourceLineageTag: FailureStatus
+				summarizeBy: none
+				sourceColumn: FailureStatus
+
+				annotation SummarizationSetBy = Automatic
+
+			column DQ_FailureFlagMismatch
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: a7f6205c-37bf-482e-b1ed-22ec15a617f5
+				sourceLineageTag: DQ_FailureFlagMismatch
+				summarizeBy: sum
+				sourceColumn: DQ_FailureFlagMismatch
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column ToolWearInterval
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: a034ecf7-05ba-4bde-afd8-438a8875b844
+				sourceLineageTag: ToolWearInterval
+				summarizeBy: none
+				sourceColumn: ToolWearInterval
+				sortByColumn: ToolWearIntervalSort
+
+				changedProperty = SortByColumn
+
+				annotation SummarizationSetBy = Automatic
+
+			column ToolWearIntervalSort
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: 87c155aa-fc89-48f2-b10c-b6e9a592607d
+				sourceLineageTag: ToolWearIntervalSort
+				summarizeBy: none
+				sourceColumn: ToolWearIntervalSort
+
+				changedProperty = IsHidden
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+			column TemperatureDifferenceInterval
+				dataType: string
+				sourceProviderType: varchar(8000)
+				lineageTag: fe1e2601-7b80-4544-aaaf-6cc40d2422ad
+				sourceLineageTag: TemperatureDifferenceInterval
+				summarizeBy: none
+				sourceColumn: TemperatureDifferenceInterval
+				sortByColumn: TemperatureDifferenceIntervalSort
+
+				changedProperty = SortByColumn
+
+				annotation SummarizationSetBy = Automatic
+
+			column TemperatureDifferenceIntervalSort
+				dataType: int64
+				isHidden
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: dd122959-7235-4461-b28a-b9c7711082ab
+				sourceLineageTag: TemperatureDifferenceIntervalSort
+				summarizeBy: none
+				sourceColumn: TemperatureDifferenceIntervalSort
+
+				changedProperty = IsHidden
+
+				changedProperty = SummarizeBy
+
+				annotation SummarizationSetBy = User
+
+			partition 'Fact Observations' = entity
+				mode: directLake
+				source
+					entityName: gold_fact_observations
+					schemaName: dbo
+					expressionSource: DatabaseQuery
+
+			changedProperty = Name
+
+			annotation PBI_ResultType = Table
+
+		table MeasuresBI
+			lineageTag: 08add3a6-d368-40bd-9135-0979a5b0ce9b
+
+			measure 'Total Observations' =
+					
+					COUNTROWS ( 'Fact Observations' )
+				formatString: #,0
+				lineageTag: eb4bd1a4-9063-433a-ae57-fa893409b70a
+
+			measure 'Machine Failures' =
+					
+					CALCULATE (
+					    [Total Observations],
+					    KEEPFILTERS ( 'Fact Observations'[MachineFailure] = 1 )
+					)
+				formatString: #,0
+				lineageTag: e20c9e66-1c44-4497-8c6c-fd7c5e870d02
+
+			measure 'Non-Failure Observations' =
+					
+					CALCULATE (
+					    [Total Observations],
+					    KEEPFILTERS ( 'Fact Observations'[MachineFailure] = 0 )
+					)
+				formatString: #,0
+				lineageTag: b5d0ecb8-cf51-45fa-a481-ca7ba0919a1d
+
+			measure 'Machine Failure Rate' =
+					
+					DIVIDE (
+					    [Machine Failures],
+					    [Total Observations],
+					    0
+					)
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: 51115f3b-d89f-406b-a992-4141d37684e7
+
+			measure 'Non-Failure Rate' =
+					
+					DIVIDE (
+					    [Non-Failure Observations],
+					    [Total Observations],
+					    0
+					)
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: 314ad4b7-70a7-4bf4-b956-b2465866ee99
+
+			measure 'Total Failure Type Occurrences' =
+					
+					SUM ( 'Fact Failure Types'[FailureOccurrence] )
+				formatString: 0
+				lineageTag: 3e294e08-c7d2-4fc0-8de5-7575af8353ac
+
+			measure 'Failure Type Share' =
+					
+					DIVIDE (
+					    [Total Failure Type Occurrences],
+					    CALCULATE (
+					        [Total Failure Type Occurrences],
+					        REMOVEFILTERS ( 'Dim Failure Type' )
+					    ),
+					    0
+					)
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: 19c10959-6be1-4457-af9f-d332edc098df
+
+			measure 'Observations with Failure Types' =
+					
+					DISTINCTCOUNT ( 'Fact Failure Types'[UDI] )
+				formatString: 0
+				lineageTag: 68d56144-0d4c-4b04-b7cc-610912cf2449
+
+			measure 'Failure Type Rank' =
+					
+					IF (
+					    HASONEVALUE ( 'Dim Failure Type'[FailureTypeCode] )
+					        && NOT ISBLANK (
+					            SELECTEDVALUE ( 'Dim Failure Type'[FailureTypeCode] )
+					        )
+					        && NOT ISBLANK ( [Total Failure Type Occurrences] ),
+					    RANKX (
+					        FILTER (
+					            ALLSELECTED ( 'Dim Failure Type' ),
+					            NOT ISBLANK ( 'Dim Failure Type'[FailureTypeCode] )
+					        ),
+					        [Total Failure Type Occurrences],
+					        ,
+					        DESC,
+					        DENSE
+					    )
+					)
+				formatString: 0
+				lineageTag: 39af0deb-8cc5-4b79-ac64-c58a82c9ef94
+
+			measure 'Average Air Temperature' =
+					
+					AVERAGE ( 'Fact Observations'[AirTemperature_K] )
+				formatString: 0.00
+				lineageTag: 1aec5a74-b789-44a1-aa8e-7b1c0aefb250
+
+			measure 'Average Process Temperature' =
+					
+					AVERAGE ( 'Fact Observations'[ProcessTemperature_K] )
+				formatString: 0.00
+				lineageTag: 21ebf229-2080-47b6-9319-f518157782db
+
+			measure 'Average Temperature Difference' =
+					
+					AVERAGE ( 'Fact Observations'[TemperatureDifference_K] )
+				formatString: 0.00
+				lineageTag: 0c4cbf94-d0f3-48cd-9b75-367938c99a59
+
+			measure 'Average Rotational Speed' =
+					
+					AVERAGE ( 'Fact Observations'[RotationalSpeed_RPM] )
+				formatString: #,0.00
+				lineageTag: e55961d0-a693-4717-b43a-ccbdb3ff6919
+
+			measure 'Average Torque' =
+					
+					AVERAGE ( 'Fact Observations'[Torque_Nm] )
+				formatString: 0.00
+				lineageTag: 354ead4b-b9a1-4e71-a43c-2d326fe84252
+
+			measure 'Average Tool Wear' =
+					
+					AVERAGE ( 'Fact Observations'[ToolWear_Min] )
+				formatString: 0.00
+				lineageTag: c4620d40-1c21-45f5-b8ab-6b0692ac5982
+
+			measure 'Data Quality Passed Records' =
+					
+					CALCULATE (
+					    [Total Observations],
+					    KEEPFILTERS (
+					        'Dim Data Quality'[DataQualityStatus] = "PASSED"
+					    )
+					)
+				formatString: #,0
+				lineageTag: 81735db6-b69a-4998-809b-c7e8e7d54bbb
+
+			measure 'Data Quality Warning Records' =
+					
+					CALCULATE (
+					    [Total Observations],
+					    KEEPFILTERS (
+					        'Dim Data Quality'[DataQualityStatus] = "WARNING"
+					    )
+					)
+				formatString: #,0
+				lineageTag: 6d8a309e-9e92-47cd-8a94-8208ba06cb52
+
+			measure 'Data Quality Pass Rate' =
+					
+					DIVIDE (
+					    [Data Quality Passed Records],
+					    [Total Observations],
+					    0
+					)
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: df61e72e-8013-48ab-a8f2-49ea37fb54a1
+
+			measure 'Data Quality Warning Rate' =
+					
+					DIVIDE (
+					    [Data Quality Warning Records],
+					    [Total Observations],
+					    0
+					)
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: f5104555-b7ba-4f05-8fd9-aa187d251f5b
+
+			measure 'Most Frequent Failure Type' =
+					
+					VAR FailureTypeSummary =
+					    ADDCOLUMNS (
+					        VALUES ( 'Dim Failure Type'[FailureTypeCode] ),
+					        "@Occurrences", [Total Failure Type Occurrences]
+					    )
+					
+					VAR MaxOccurrences =
+					    MAXX (
+					        FailureTypeSummary,
+					        [@Occurrences]
+					    )
+					
+					VAR LeadingFailureTypes =
+					    FILTER (
+					        FailureTypeSummary,
+					        [@Occurrences] = MaxOccurrences
+					            && [@Occurrences] > 0
+					    )
+					
+					RETURN
+					    IF (
+					        MaxOccurrences > 0,
+					        CONCATENATEX (
+					            LeadingFailureTypes,
+					            'Dim Failure Type'[FailureTypeCode],
+					            ", ",
+					            'Dim Failure Type'[FailureTypeCode],
+					            ASC
+					        ),
+					        BLANK ()
+					    )
+				lineageTag: ab25010b-187c-49d5-a594-dc87fbea3dff
+
+			measure 'Leading Failure Type Share' =
+					
+					VAR FailureTypeSummary =
+					    ADDCOLUMNS (
+					        VALUES ( 'Dim Failure Type'[FailureTypeCode] ),
+					        "@Occurrences", [Total Failure Type Occurrences]
+					    )
+					
+					VAR MaxOccurrences =
+					    MAXX (
+					        FailureTypeSummary,
+					        [@Occurrences]
+					    )
+					
+					VAR TotalOccurrences =
+					    [Total Failure Type Occurrences]
+					
+					RETURN
+					    DIVIDE (
+					        MaxOccurrences,
+					        TotalOccurrences
+					    )
+				formatString: 0.00%;-0.00%;0.00%
+				lineageTag: feb7e018-6669-465f-a941-04a248cd0f31
+
+			column Placeholder
+				isHidden
+				formatString: 0
+				lineageTag: 20311d56-99d9-4777-b17d-5c6eb516ceb3
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Placeholder]
+
+				annotation SummarizationSetBy = Automatic
+
+			partition MeasuresBI = calculated
+				mode: import
+				source =
+						
+						DATATABLE (
+						    "Placeholder", INTEGER,
+						    {
+						        { 0 }
+						    }
+						)
+
+			annotation PBI_Id = 1d66111b3e8a43e68a87a197aa7a913c
+
+		relationship fcf835c4-aa75-fbf9-9a85-5b2013d392f5
+			fromColumn: 'Fact Failure Types'.FailureTypeKey
+			toColumn: 'Dim Failure Type'.FailureTypeKey
+
+		relationship 958ee60f-4114-dffd-3e56-59f6bcce544c
+			fromColumn: 'Fact Observations'.DataQualityKey
+			toColumn: 'Dim Data Quality'.DataQualityKey
+
+		relationship cdfe53f6-f5d2-c80a-7689-fe64017250c6
+			fromColumn: 'Fact Observations'.ProductTypeKey
+			toColumn: 'Dim Product Type'.ProductTypeKey
+
+		relationship 9032aeef-ca19-0c32-d119-edb2e41bfbcc
+			fromColumn: 'Fact Failure Types'.UDI
+			toColumn: 'Fact Observations'.UDI
+
+		expression DatabaseQuery =
+				let
+				    database = Sql.Database("<FABRIC_SQL_ENDPOINT>","<FABRIC_DATABASE_ID>")
+				in
+				    database
+			lineageTag: 74644f8c-fb7a-46e7-b6e7-b47e30ae89bd
+
+			annotation PBI_IncludeFutureArtifacts = False
+
+		annotation __PBI_TimeIntelligenceEnabled = 0
+
+		annotation PBI_QueryOrder = ["DatabaseQuery"]
+
+		annotation PBI_ProTooling = ["WebModelingEdit","DaxQueryView_Desktop","TMDLView_Desktop"]
+
+		annotation __LastRPTime = 134414754278074035
+

@@ -1,0 +1,257 @@
+createOrReplace
+
+	table MeasuresBI
+		lineageTag: 08add3a6-d368-40bd-9135-0979a5b0ce9b
+
+		measure 'Total Observations' =
+				
+				COUNTROWS ( 'Fact Observations' )
+			formatString: #,0
+			lineageTag: eb4bd1a4-9063-433a-ae57-fa893409b70a
+
+		measure 'Machine Failures' =
+				
+				CALCULATE (
+				    [Total Observations],
+				    KEEPFILTERS ( 'Fact Observations'[MachineFailure] = 1 )
+				)
+			formatString: #,0
+			lineageTag: e20c9e66-1c44-4497-8c6c-fd7c5e870d02
+
+		measure 'Non-Failure Observations' =
+				
+				CALCULATE (
+				    [Total Observations],
+				    KEEPFILTERS ( 'Fact Observations'[MachineFailure] = 0 )
+				)
+			formatString: #,0
+			lineageTag: b5d0ecb8-cf51-45fa-a481-ca7ba0919a1d
+
+		measure 'Machine Failure Rate' =
+				
+				DIVIDE (
+				    [Machine Failures],
+				    [Total Observations],
+				    0
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 51115f3b-d89f-406b-a992-4141d37684e7
+
+		measure 'Non-Failure Rate' =
+				
+				DIVIDE (
+				    [Non-Failure Observations],
+				    [Total Observations],
+				    0
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 314ad4b7-70a7-4bf4-b956-b2465866ee99
+
+		measure 'Total Failure Type Occurrences' =
+				
+				SUM ( 'Fact Failure Types'[FailureOccurrence] )
+			formatString: 0
+			lineageTag: 3e294e08-c7d2-4fc0-8de5-7575af8353ac
+
+		measure 'Failure Type Share' =
+				
+				DIVIDE (
+				    [Total Failure Type Occurrences],
+				    CALCULATE (
+				        [Total Failure Type Occurrences],
+				        REMOVEFILTERS ( 'Dim Failure Type' )
+				    ),
+				    0
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 19c10959-6be1-4457-af9f-d332edc098df
+
+		measure 'Observations with Failure Types' =
+				
+				DISTINCTCOUNT ( 'Fact Failure Types'[UDI] )
+			formatString: 0
+			lineageTag: 68d56144-0d4c-4b04-b7cc-610912cf2449
+
+		measure 'Failure Type Rank' =
+				
+				IF (
+				    HASONEVALUE ( 'Dim Failure Type'[FailureTypeCode] )
+				        && NOT ISBLANK (
+				            SELECTEDVALUE ( 'Dim Failure Type'[FailureTypeCode] )
+				        )
+				        && NOT ISBLANK ( [Total Failure Type Occurrences] ),
+				    RANKX (
+				        FILTER (
+				            ALLSELECTED ( 'Dim Failure Type' ),
+				            NOT ISBLANK ( 'Dim Failure Type'[FailureTypeCode] )
+				        ),
+				        [Total Failure Type Occurrences],
+				        ,
+				        DESC,
+				        DENSE
+				    )
+				)
+			formatString: 0
+			lineageTag: 39af0deb-8cc5-4b79-ac64-c58a82c9ef94
+
+		measure 'Average Air Temperature' =
+				
+				AVERAGE ( 'Fact Observations'[AirTemperature_K] )
+			formatString: 0.00
+			lineageTag: 1aec5a74-b789-44a1-aa8e-7b1c0aefb250
+
+		measure 'Average Process Temperature' =
+				
+				AVERAGE ( 'Fact Observations'[ProcessTemperature_K] )
+			formatString: 0.00
+			lineageTag: 21ebf229-2080-47b6-9319-f518157782db
+
+		measure 'Average Temperature Difference' =
+				
+				AVERAGE ( 'Fact Observations'[TemperatureDifference_K] )
+			formatString: 0.00
+			lineageTag: 0c4cbf94-d0f3-48cd-9b75-367938c99a59
+
+		measure 'Average Rotational Speed' =
+				
+				AVERAGE ( 'Fact Observations'[RotationalSpeed_RPM] )
+			formatString: #,0.00
+			lineageTag: e55961d0-a693-4717-b43a-ccbdb3ff6919
+
+		measure 'Average Torque' =
+				
+				AVERAGE ( 'Fact Observations'[Torque_Nm] )
+			formatString: 0.00
+			lineageTag: 354ead4b-b9a1-4e71-a43c-2d326fe84252
+
+		measure 'Average Tool Wear' =
+				
+				AVERAGE ( 'Fact Observations'[ToolWear_Min] )
+			formatString: 0.00
+			lineageTag: c4620d40-1c21-45f5-b8ab-6b0692ac5982
+
+		measure 'Data Quality Passed Records' =
+				
+				CALCULATE (
+				    [Total Observations],
+				    KEEPFILTERS (
+				        'Dim Data Quality'[DataQualityStatus] = "PASSED"
+				    )
+				)
+			formatString: #,0
+			lineageTag: 81735db6-b69a-4998-809b-c7e8e7d54bbb
+
+		measure 'Data Quality Warning Records' =
+				
+				CALCULATE (
+				    [Total Observations],
+				    KEEPFILTERS (
+				        'Dim Data Quality'[DataQualityStatus] = "WARNING"
+				    )
+				)
+			formatString: #,0
+			lineageTag: 6d8a309e-9e92-47cd-8a94-8208ba06cb52
+
+		measure 'Data Quality Pass Rate' =
+				
+				DIVIDE (
+				    [Data Quality Passed Records],
+				    [Total Observations],
+				    0
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: df61e72e-8013-48ab-a8f2-49ea37fb54a1
+
+		measure 'Data Quality Warning Rate' =
+				
+				DIVIDE (
+				    [Data Quality Warning Records],
+				    [Total Observations],
+				    0
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: f5104555-b7ba-4f05-8fd9-aa187d251f5b
+
+		measure 'Most Frequent Failure Type' =
+				
+				VAR FailureTypeSummary =
+				    ADDCOLUMNS (
+				        VALUES ( 'Dim Failure Type'[FailureTypeCode] ),
+				        "@Occurrences", [Total Failure Type Occurrences]
+				    )
+				
+				VAR MaxOccurrences =
+				    MAXX (
+				        FailureTypeSummary,
+				        [@Occurrences]
+				    )
+				
+				VAR LeadingFailureTypes =
+				    FILTER (
+				        FailureTypeSummary,
+				        [@Occurrences] = MaxOccurrences
+				            && [@Occurrences] > 0
+				    )
+				
+				RETURN
+				    IF (
+				        MaxOccurrences > 0,
+				        CONCATENATEX (
+				            LeadingFailureTypes,
+				            'Dim Failure Type'[FailureTypeCode],
+				            ", ",
+				            'Dim Failure Type'[FailureTypeCode],
+				            ASC
+				        ),
+				        BLANK ()
+				    )
+			lineageTag: ab25010b-187c-49d5-a594-dc87fbea3dff
+
+		measure 'Leading Failure Type Share' =
+				
+				VAR FailureTypeSummary =
+				    ADDCOLUMNS (
+				        VALUES ( 'Dim Failure Type'[FailureTypeCode] ),
+				        "@Occurrences", [Total Failure Type Occurrences]
+				    )
+				
+				VAR MaxOccurrences =
+				    MAXX (
+				        FailureTypeSummary,
+				        [@Occurrences]
+				    )
+				
+				VAR TotalOccurrences =
+				    [Total Failure Type Occurrences]
+				
+				RETURN
+				    DIVIDE (
+				        MaxOccurrences,
+				        TotalOccurrences
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: feb7e018-6669-465f-a941-04a248cd0f31
+
+		column Placeholder
+			isHidden
+			formatString: 0
+			lineageTag: 20311d56-99d9-4777-b17d-5c6eb516ceb3
+			summarizeBy: sum
+			isNameInferred
+			sourceColumn: [Placeholder]
+
+			annotation SummarizationSetBy = Automatic
+
+		partition MeasuresBI = calculated
+			mode: import
+			source =
+					
+					DATATABLE (
+					    "Placeholder", INTEGER,
+					    {
+					        { 0 }
+					    }
+					)
+
+		annotation PBI_Id = 1d66111b3e8a43e68a87a197aa7a913c
+
