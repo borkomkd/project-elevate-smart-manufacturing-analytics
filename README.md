@@ -4,6 +4,18 @@
 
 An end-to-end portfolio case study demonstrating how manufacturing observations can be transformed into validated analytical insights to support maintenance investigation and business decision-making.
 
+**Release:** v1.0.0 | Independent portfolio simulation
+
+## Start here
+
+| Document | Purpose |
+|---|---|
+| [Consulting-style business case study](Documentation/Case-Study/SM_04_Consulting_Style_Business_Case_Study.md) | Findings, recommendations and potential business value |
+| [Business context and requirements](Business-Documentation/SM_01_Business_Context_and_Requirements.md) | Business questions, scope and success criteria |
+| [Technical implementation summary](Solution-Design/SM_02_Technical_Implementation_Summary.md) | End-to-end Fabric implementation |
+| [Validation and acceptance summary](Documentation/Acceptance/SM_03_Validation_and_Acceptance_Summary.md) | Data integrity, reconciliation and acceptance evidence |
+| [Power BI report (PDF)](PowerBI/Report/RPT_01_Manufacturing_Analytics.pdf) | Static report accessible without Fabric access |
+
 ## Business challenge
 
 Maintenance teams need to understand which operating conditions are associated with equipment failures, which failure types occur most frequently, and where further investigation should be prioritized.
@@ -43,7 +55,7 @@ See [solution architecture documentation](Solution-Design/Smart_Manufacturing_So
 - Failure observations had higher average torque and tool wear than non-failure observations.
 - All 27 failure-flag inconsistencies were retained and explicitly classified as warnings.
 
-These findings suggest investigation priorities, not proven causes or validated maintenance thresholds.
+These findings suggest investigation priorities, not proven causes or validated maintenance thresholds. Prioritize further assessment of tool wear, thermal conditions, mechanical load, common failure mechanisms and data quality, subject to real equipment criticality and operational evidence.
 
 ## Power BI report
 
@@ -55,6 +67,10 @@ These findings suggest investigation priorities, not proven causes or validated 
 | Data Quality Overview | Validation outcomes and warning transparency |
 
 [View the static report (PDF)](PowerBI/Report/RPT_01_Manufacturing_Analytics.pdf)
+
+![Executive Overview](Evidence/PowerBI/RPT_01_Executive_Overview.png)
+
+Additional report pages: [Failure Type Analysis](Evidence/PowerBI/RPT_02_Failure_Type_Analysis.png) · [Operating Conditions Analysis](Evidence/PowerBI/RPT_03_Operating_Conditions_Analysis.png) · [Data Quality Overview](Evidence/PowerBI/RPT_04_Data_Quality_Overview.png).
 
 ## Repository structure
 
@@ -78,7 +94,7 @@ Microsoft Fabric, OneLake, Lakehouse, Spark SQL, Delta tables, Data Factory pipe
 
 The accepted report covers four pages and five business questions. Seven SQL reconciliation queries found no numerical discrepancies within the tested scope. All 10,000 source observations were accounted for.
 
-The notebooks and model definitions are Fabric-specific and may require environment configuration. The live-connected PBIX is not a standalone offline report and requires access to a compatible semantic model. The PDF provides a static alternative. Review any environment-specific references before deployment. TMDL scripts are implementation evidence, not a tested standalone deployment package.
+The notebooks and model definitions are Fabric-specific and may require environment configuration. The live-connected PBIX is retained privately and is not included in this repository. The PDF and screenshots provide accessible static alternatives. The public semantic model TMDL uses placeholders for the Fabric SQL endpoint and database identifier; valid environment-specific values and permissions are required before deployment. TMDL scripts are implementation evidence, not a tested standalone deployment package.
 
 ## Dataset and limitations
 

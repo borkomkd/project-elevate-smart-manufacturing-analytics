@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] — 2026-12-16 (release preparation)
+## [1.0.0] — 2026-12-17
 
 ### Added
 - Source dataset and five simulated incremental ingestion batches.
@@ -13,6 +13,14 @@
 - Twenty SQL validation and reconciliation scripts.
 - Architecture, dataset attribution and artifact inventories.
 
+- Consolidated business requirements, technical implementation summary, validation and acceptance summary, and consulting-style case study.
+- README navigation to the final documentation and static report evidence.
+
+### Publication
+- Initial public repository published on 2026-12-16.
+- Sanitized Fabric connection parameters in the public semantic model export.
+- Excluded the live-connected PBIX and preserved the PDF report and screenshots.
+
 ### Validated
 - 10,000 observations accounted for; no duplicate or null UDI in validated core observation tables.
 - 9,973 passed records and 27 warning records retained.
@@ -22,5 +30,5 @@
 ### Known limitations
 - Synthetic data and descriptive analysis only.
 - Simulated batches do not represent chronological events.
-- Live-connected report requires semantic model access.
-- Public release remains pending repository review and publication.
+- Public TMDL requires environment-specific configuration before deployment.
+- Live-connected PBIX retained privately; public report evidence is static.
